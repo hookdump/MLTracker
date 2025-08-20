@@ -1,0 +1,102 @@
+<%- include('../partials/header', { user: user }) %>
+
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1>Your Orders</h1>
+        <div class="refresh-indicator" id="refreshIndicator">
+            <span class="refresh-text">Auto-refresh in <span id="countdown">30</span>s</span>
+            <div class="loading-spinner" id="loadingSpinner" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <!-- Filter Buttons -->
+    <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Orders</button>
+        <button class="filter-btn" data-filter="in_transit">In Transit</button>
+        <button class="filter-btn" data-filter="delivered">Delivered</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+    </div>
+    
+    <!-- Orders Grid -->
+    <div class="orders-grid" id="ordersGrid">
+        <% if (orders && orders.length > 0) { %>
+            <% orders.forEach(order => { %>
+                <div class="order-card" data-status="<%= order.status %>">
+                    <div class="order-header">
+                        <div class="order-number">#<%= order.id %></div>
+                        <div class="order-status status-<%= order.status.replace(/\s+/g, '-').toLowerCase() %>">
+                            <%= order.status %>
+                        </div>
+                    </div>
+                    
+                    <div class="order-content">
+                        <% if (order.items && order.items[0]) { %>
+                            <div class="order-image">
+                                <% if (order.items[0].picture_url) { %>
+                                    <img src="<%= order.items[0].picture_url %>" alt="<%= order.items[0].title %>" loading="lazy">
+                                <% } else { %>
+                                    <div class="image-placeholder">
+                                        <span>📦</span>
+                                    </div>
+                                <% } %>
+                            </div>
+                            
+                            <div class="order-details">
+                                <h3 class="product-title"><%= order.items[0].title %></h3>
+                                <div class="order-meta">
+                                    <span class="order-date">
+                                        Ordered: <%= new Date(order.date_created).toLocaleDateString() %>
+                                    </span>
+                                    <% if (order.estimated_delivery_time && order.estimated_delivery_time.date) { %>
+                                        <span class="delivery-date">
+                                            Est. Delivery: <%= new Date(order.estimated_delivery_time.date).toLocaleDateString() %>
+                                        </span>
+                                    <% } %>
+                                </div>
+                                
+                                <% if (order.items.length > 1) { %>
+                                    <div class="additional-items">
+                                        +<%= order.items.length - 1 %> more item<%= order.items.length > 2 ? 's' : '' %>
+                                    </div>
+                                <% } %>
+                            </div>
+                        <% } %>
+                    </div>
+                    
+                    <div class="order-actions">
+                        <a href="/order/<%= order.id %>" class="btn btn-primary">View Details</a>
+                        <% if (order.shipping && order.shipping.id && ['shipped', 'handling'].includes(order.status)) { %>
+                            <button class="btn btn-secondary track-btn" data-shipping-id="<%= order.shipping.id %>">
+                                Track Package
+                            </button>
+                        <% } %>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <div class="empty-state">
+                <div class="empty-icon">📦</div>
+                <h3>No orders found</h3>
+                <p>When you make purchases on MercadoLibre, they'll appear here for easy tracking.</p>
+                <a href="https://www.mercadolibre.com" target="_blank" class="btn btn-primary">
+                    Shop on MercadoLibre
+                </a>
+            </div>
+        <% } %>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner large"></div>
+        <p>Refreshing orders...</p>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
+
+<script>
+    // Initialize dashboard functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        initDashboard();
+    });
+</script>

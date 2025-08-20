@@ -1,0 +1,122 @@
+<%- contentFor('head') %>
+<style>
+    .login-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #FFE600 0%, #FFD700 100%);
+        padding: 1rem;
+    }
+    
+    .login-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        padding: 3rem 2rem;
+        max-width: 400px;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .logo {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+    }
+    
+    .tagline {
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+    }
+    
+    .login-btn {
+        background: var(--primary-color);
+        color: #333;
+        border: none;
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        width: 100%;
+        margin-bottom: 2rem;
+    }
+    
+    .login-btn:hover {
+        background: #FFD700;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255, 230, 0, 0.3);
+    }
+    
+    .app-description {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 1.5rem;
+    }
+    
+    .features {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        text-align: left;
+    }
+    
+    .features li {
+        padding: 0.5rem 0;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        font-size: 0.9rem;
+    }
+    
+    .features li::before {
+        content: '✓';
+        color: var(--success-color);
+        font-weight: bold;
+        margin-right: 0.75rem;
+    }
+    
+    @media (max-width: 480px) {
+        .login-card {
+            padding: 2rem 1.5rem;
+        }
+        
+        .logo {
+            font-size: 2rem;
+        }
+    }
+</style>
+<%- contentFor('head') %>
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="logo">MLTracker</div>
+        <p class="tagline">Track your MercadoLibre orders with ease</p>
+        
+        <div class="app-description">
+            Stay updated with real-time order tracking, delivery notifications, and detailed shipment information.
+        </div>
+        
+        <ul class="features">
+            <li>Real-time order status updates</li>
+            <li>Delivery tracking and notifications</li>
+            <li>Clean, mobile-friendly interface</li>
+            <li>Secure MercadoLibre integration</li>
+        </ul>
+        
+        <a href="/auth/mercadolibre" class="login-btn">
+            Login with MercadoLibre
+        </a>
+        
+        <div style="font-size: 0.8rem; color: var(--text-muted);">
+            By logging in, you agree to securely connect your MercadoLibre account to track your orders.
+        </div>
+    </div>
+</div>

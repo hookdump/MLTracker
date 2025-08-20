@@ -1,0 +1,412 @@
+<%- contentFor('head') %>
+<style>
+    .error-container {
+        min-height: calc(100vh - 200px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-xl) var(--space-lg);
+        text-align: center;
+    }
+    
+    .error-content {
+        max-width: 600px;
+        width: 100%;
+    }
+    
+    .error-icon {
+        font-size: 4rem;
+        margin-bottom: var(--space-lg);
+        opacity: 0.7;
+    }
+    
+    .error-code {
+        font-size: 6rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin: 0 0 var(--space-md);
+        line-height: 1;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .error-title {
+        font-size: var(--font-size-xxl);
+        font-weight: 600;
+        color: var(--text-primary);
+        margin: 0 0 var(--space-md);
+    }
+    
+    .error-message {
+        font-size: var(--font-size-lg);
+        color: var(--text-secondary);
+        margin: 0 0 var(--space-xl);
+        line-height: 1.6;
+    }
+    
+    .error-actions {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+        align-items: center;
+    }
+    
+    .error-actions .btn {
+        min-width: 200px;
+    }
+    
+    .error-suggestions {
+        background: var(--bg-secondary);
+        border-radius: var(--radius-lg);
+        padding: var(--space-xl);
+        margin-top: var(--space-xl);
+        text-align: left;
+    }
+    
+    .error-suggestions h3 {
+        margin: 0 0 var(--space-lg);
+        color: var(--text-primary);
+        text-align: center;
+    }
+    
+    .suggestions-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .suggestions-list li {
+        padding: var(--space-sm) 0;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-sm);
+    }
+    
+    .suggestions-list li::before {
+        content: '💡';
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+    
+    .error-details {
+        background: var(--bg-primary);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        padding: var(--space-lg);
+        margin-top: var(--space-xl);
+        text-align: left;
+    }
+    
+    .error-details summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--text-primary);
+        padding: var(--space-sm) 0;
+        border-bottom: 1px solid var(--border-light);
+        margin-bottom: var(--space-md);
+    }
+    
+    .error-details summary:hover {
+        color: var(--info-color);
+    }
+    
+    .error-stack {
+        background: var(--bg-tertiary);
+        padding: var(--space-md);
+        border-radius: var(--radius-sm);
+        font-family: 'Courier New', monospace;
+        font-size: var(--font-size-sm);
+        color: var(--text-secondary);
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-all;
+    }
+    
+    .retry-info {
+        background: var(--info-light);
+        border: 1px solid var(--info-color);
+        border-radius: var(--radius-md);
+        padding: var(--space-lg);
+        margin-top: var(--space-lg);
+    }
+    
+    .retry-info h4 {
+        color: var(--info-color);
+        margin: 0 0 var(--space-sm);
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+    }
+    
+    .retry-info p {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+    }
+    
+    @media (max-width: 768px) {
+        .error-code {
+            font-size: 4rem;
+        }
+        
+        .error-title {
+            font-size: var(--font-size-xl);
+        }
+        
+        .error-message {
+            font-size: var(--font-size-base);
+        }
+        
+        .error-actions {
+            gap: var(--space-sm);
+        }
+        
+        .error-actions .btn {
+            width: 100%;
+            min-width: auto;
+        }
+        
+        .error-suggestions {
+            padding: var(--space-lg);
+        }
+    }
+</style>
+<%- contentFor('head') %>
+
+<div class="error-container">
+    <div class="error-content">
+        <!-- Error Icon based on status code -->
+        <div class="error-icon">
+            <% if (typeof status !== 'undefined') { %>
+                <% if (status === 404) { %>
+                    🔍
+                <% } else if (status === 403) { %>
+                    🚫
+                <% } else if (status === 500) { %>
+                    ⚠️
+                <% } else if (status >= 400 && status < 500) { %>
+                    ❓
+                <% } else { %>
+                    💥
+                <% } %>
+            <% } else { %>
+                💥
+            <% } %>
+        </div>
+        
+        <!-- Error Code -->
+        <div class="error-code">
+            <%= typeof status !== 'undefined' ? status : '500' %>
+        </div>
+        
+        <!-- Error Title -->
+        <h1 class="error-title">
+            <% if (typeof status !== 'undefined') { %>
+                <% if (status === 404) { %>
+                    Page Not Found
+                <% } else if (status === 403) { %>
+                    Access Denied
+                <% } else if (status === 401) { %>
+                    Authentication Required
+                <% } else if (status === 500) { %>
+                    Server Error
+                <% } else if (status === 503) { %>
+                    Service Unavailable
+                <% } else { %>
+                    Something Went Wrong
+                <% } %>
+            <% } else { %>
+                Something Went Wrong
+            <% } %>
+        </h1>
+        
+        <!-- Error Message -->
+        <p class="error-message">
+            <% if (typeof message !== 'undefined' && message) { %>
+                <%= message %>
+            <% } else if (typeof status !== 'undefined') { %>
+                <% if (status === 404) { %>
+                    The page you're looking for doesn't exist or may have been moved.
+                <% } else if (status === 403) { %>
+                    You don't have permission to access this resource.
+                <% } else if (status === 401) { %>
+                    Please log in to access this page.
+                <% } else if (status === 500) { %>
+                    We're experiencing technical difficulties. Please try again later.
+                <% } else if (status === 503) { %>
+                    Our service is temporarily unavailable. We're working to fix this.
+                <% } else { %>
+                    An unexpected error occurred. We're working to resolve this issue.
+                <% } %>
+            <% } else { %>
+                An unexpected error occurred. We're working to resolve this issue.
+            <% } %>
+        </p>
+        
+        <!-- Action Buttons -->
+        <div class="error-actions">
+            <% if (typeof status !== 'undefined' && status === 401) { %>
+                <a href="/login" class="btn btn-primary">
+                    <span class="btn-icon">🔐</span>
+                    Login to Continue
+                </a>
+            <% } else { %>
+                <a href="/dashboard" class="btn btn-primary">
+                    <span class="btn-icon">🏠</span>
+                    Return to Dashboard
+                </a>
+            <% } %>
+            
+            <button onclick="window.history.back()" class="btn btn-secondary">
+                <span class="btn-icon">←</span>
+                Go Back
+            </button>
+            
+            <button onclick="window.location.reload()" class="btn btn-outline">
+                <span class="btn-icon">🔄</span>
+                Try Again
+            </button>
+        </div>
+        
+        <!-- Suggestions -->
+        <div class="error-suggestions">
+            <h3>What you can try:</h3>
+            <ul class="suggestions-list">
+                <% if (typeof status !== 'undefined' && status === 404) { %>
+                    <li>Check the URL for any typos</li>
+                    <li>Use the navigation menu to find what you're looking for</li>
+                    <li>Go back to the dashboard and start over</li>
+                <% } else if (typeof status !== 'undefined' && status === 401) { %>
+                    <li>Log in with your MercadoLibre account</li>
+                    <li>Clear your browser cookies and try again</li>
+                    <li>Make sure you have a valid MercadoLibre account</li>
+                <% } else if (typeof status !== 'undefined' && status === 403) { %>
+                    <li>Make sure you're logged in to the correct account</li>
+                    <li>Contact support if you believe this is an error</li>
+                    <li>Try logging out and logging back in</li>
+                <% } else { %>
+                    <li>Refresh the page and try again</li>
+                    <li>Check your internet connection</li>
+                    <li>Clear your browser cache</li>
+                    <li>Try again in a few minutes</li>
+                <% } %>
+            </ul>
+        </div>
+        
+        <!-- Connection Status Info -->
+        <% if (typeof status === 'undefined' || status >= 500) { %>
+            <div class="retry-info">
+                <h4>
+                    <span>ℹ️</span>
+                    Connection Issue?
+                </h4>
+                <p>
+                    If you're experiencing connectivity issues, please check your internet connection.
+                    The page will automatically retry when your connection is restored.
+                </p>
+            </div>
+        <% } %>
+        
+        <!-- Error Details (Development Mode Only) -->
+        <% if (typeof error !== 'undefined' && error && (process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'dev')) { %>
+            <details class="error-details">
+                <summary>Technical Details (Development Mode)</summary>
+                <% if (error.stack) { %>
+                    <div class="error-stack"><%= error.stack %></div>
+                <% } else if (error.message) { %>
+                    <p><strong>Error:</strong> <%= error.message %></p>
+                <% } %>
+                <% if (typeof url !== 'undefined') { %>
+                    <p><strong>URL:</strong> <%= url %></p>
+                <% } %>
+                <% if (typeof method !== 'undefined') { %>
+                    <p><strong>Method:</strong> <%= method %></p>
+                <% } %>
+            </details>
+        <% } %>
+    </div>
+</div>
+
+<script>
+    // Auto-retry for network errors
+    if (typeof navigator !== 'undefined' && 'onLine' in navigator) {
+        if (!navigator.onLine) {
+            const retryInfo = document.querySelector('.retry-info');
+            if (retryInfo) {
+                retryInfo.style.display = 'block';
+            }
+        }
+        
+        window.addEventListener('online', function() {
+            // Show a toast that connection is restored
+            if (window.mlTracker && typeof window.mlTracker.showSuccessMessage === 'function') {
+                window.mlTracker.showSuccessMessage('Connection restored! You can try again now.');
+            }
+        });
+    }
+    
+    // Add keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        // R key to reload
+        if (e.key === 'r' || e.key === 'R') {
+            if (!e.ctrlKey && !e.metaKey) {
+                e.preventDefault();
+                window.location.reload();
+            }
+        }
+        
+        // Escape or Backspace to go back
+        if (e.key === 'Escape' || (e.key === 'Backspace' && !e.target.matches('input, textarea'))) {
+            e.preventDefault();
+            window.history.back();
+        }
+        
+        // H key to go home
+        if (e.key === 'h' || e.key === 'H') {
+            if (!e.ctrlKey && !e.metaKey) {
+                e.preventDefault();
+                window.location.href = '/dashboard';
+            }
+        }
+    });
+    
+    // Show keyboard shortcuts hint after 3 seconds
+    setTimeout(function() {
+        const hint = document.createElement('div');
+        hint.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: var(--space-sm) var(--space-md);
+            font-size: var(--font-size-sm);
+            color: var(--text-muted);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        `;
+        hint.innerHTML = 'Press <kbd>R</kbd> to reload, <kbd>Esc</kbd> to go back, <kbd>H</kbd> for home';
+        document.body.appendChild(hint);
+        
+        // Show hint
+        setTimeout(() => hint.style.opacity = '1', 100);
+        
+        // Hide hint after 5 seconds
+        setTimeout(() => {
+            hint.style.opacity = '0';
+            setTimeout(() => hint.remove(), 300);
+        }, 5000);
+        
+        // Hide on any user interaction
+        const hideHint = () => {
+            hint.style.opacity = '0';
+            setTimeout(() => hint.remove(), 300);
+        };
+        
+        document.addEventListener('click', hideHint, { once: true });
+        document.addEventListener('keydown', hideHint, { once: true });
+    }, 3000);
+</script>

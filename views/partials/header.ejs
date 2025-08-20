@@ -1,0 +1,128 @@
+<header class="app-header">
+    <div class="header-container">
+        <div class="header-brand">
+            <a href="/dashboard" class="brand-link">
+                <h1 class="brand-logo">MLTracker</h1>
+                <span class="brand-tagline">Order Tracking</span>
+            </a>
+        </div>
+        
+        <nav class="header-nav">
+            <div class="nav-links">
+                <a href="/dashboard" class="nav-link <%= typeof currentPage !== 'undefined' && currentPage === 'dashboard' ? 'active' : '' %>">
+                    <span class="nav-icon">📦</span>
+                    <span class="nav-text">Orders</span>
+                </a>
+            </div>
+            
+            <div class="header-user">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <% if (user && user.nickname) { %>
+                            <%= user.nickname.charAt(0).toUpperCase() %>
+                        <% } else { %>
+                            U
+                        <% } %>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">
+                            <% if (user && user.nickname) { %>
+                                <%= user.nickname %>
+                            <% } else { %>
+                                User
+                            <% } %>
+                        </span>
+                        <span class="user-email">
+                            <% if (user && user.email) { %>
+                                <%= user.email %>
+                            <% } %>
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="user-menu">
+                    <button class="menu-toggle" id="userMenuToggle" aria-label="User menu">
+                        <span class="menu-dots">⋯</span>
+                    </button>
+                    
+                    <div class="dropdown-menu" id="userDropdown">
+                        <a href="/profile" class="dropdown-item">
+                            <span class="dropdown-icon">👤</span>
+                            Profile
+                        </a>
+                        <a href="/settings" class="dropdown-item">
+                            <span class="dropdown-icon">⚙️</span>
+                            Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="/logout" class="dropdown-item logout-item">
+                            <span class="dropdown-icon">🚪</span>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </div>
+    
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <div class="mobile-user-info">
+                <div class="user-avatar">
+                    <% if (user && user.nickname) { %>
+                        <%= user.nickname.charAt(0).toUpperCase() %>
+                    <% } else { %>
+                        U
+                    <% } %>
+                </div>
+                <div class="mobile-user-details">
+                    <span class="user-name">
+                        <% if (user && user.nickname) { %>
+                            <%= user.nickname %>
+                        <% } else { %>
+                            User
+                        <% } %>
+                    </span>
+                    <span class="user-email">
+                        <% if (user && user.email) { %>
+                            <%= user.email %>
+                        <% } %>
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mobile-nav-links">
+            <a href="/dashboard" class="mobile-nav-link">
+                <span class="nav-icon">📦</span>
+                Orders
+            </a>
+            <a href="/profile" class="mobile-nav-link">
+                <span class="nav-icon">👤</span>
+                Profile
+            </a>
+            <a href="/settings" class="mobile-nav-link">
+                <span class="nav-icon">⚙️</span>
+                Settings
+            </a>
+        </div>
+        
+        <div class="mobile-nav-footer">
+            <a href="/logout" class="mobile-logout-btn">
+                <span class="nav-icon">🚪</span>
+                Logout
+            </a>
+        </div>
+    </nav>
+</header>
+
+<!-- Overlay for mobile menu -->
+<div class="mobile-overlay" id="mobileOverlay"></div>

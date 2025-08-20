@@ -1,0 +1,96 @@
+<footer class="app-footer">
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="brand-info">
+                    <span class="footer-logo">MLTracker</span>
+                    <span class="footer-version">v1.0</span>
+                </div>
+                <p class="footer-description">
+                    Unofficial order tracking tool for MercadoLibre purchases
+                </p>
+            </div>
+            
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4 class="link-group-title">Quick Links</h4>
+                    <ul class="link-list">
+                        <li><a href="/dashboard" class="footer-link">Dashboard</a></li>
+                        <li><a href="/profile" class="footer-link">Profile</a></li>
+                        <li><a href="/settings" class="footer-link">Settings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="link-group">
+                    <h4 class="link-group-title">MercadoLibre</h4>
+                    <ul class="link-list">
+                        <li><a href="https://www.mercadolibre.com" target="_blank" rel="noopener noreferrer" class="footer-link external-link">
+                            Shop Now
+                            <span class="external-icon">↗</span>
+                        </a></li>
+                        <li><a href="https://myaccount.mercadolibre.com/purchases/list" target="_blank" rel="noopener noreferrer" class="footer-link external-link">
+                            My Purchases
+                            <span class="external-icon">↗</span>
+                        </a></li>
+                        <li><a href="https://www.mercadolibre.com/ayuda" target="_blank" rel="noopener noreferrer" class="footer-link external-link">
+                            Help Center
+                            <span class="external-icon">↗</span>
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-info">
+                <div class="disclaimer">
+                    <p>
+                        <strong>Disclaimer:</strong> This is an unofficial tool not affiliated with MercadoLibre. 
+                        All data is fetched from official MercadoLibre APIs with your explicit consent.
+                    </p>
+                </div>
+                
+                <div class="footer-meta">
+                    <div class="last-updated" id="lastUpdated">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                    <div class="connection-status" id="connectionStatus">
+                        <span class="status-indicator online" id="statusIndicator"></span>
+                        <span class="status-text" id="statusText">Connected</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="copyright">
+                <p>&copy; <%= new Date().getFullYear() %> MLTracker. Built for tracking your MercadoLibre orders.</p>
+            </div>
+            
+            <div class="footer-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                
+                <button class="back-to-top" id="backToTop" aria-label="Back to top">
+                    <span class="arrow-up">↑</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Mobile-only footer -->
+<div class="mobile-footer">
+    <div class="mobile-footer-actions">
+        <button class="mobile-refresh-btn" id="mobileRefreshBtn" aria-label="Refresh orders">
+            <span class="refresh-icon">🔄</span>
+        </button>
+        
+        <a href="/dashboard" class="mobile-home-btn" aria-label="Go to dashboard">
+            <span class="home-icon">🏠</span>
+        </a>
+        
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <span class="menu-icon">☰</span>
+        </button>
+    </div>
+</div>

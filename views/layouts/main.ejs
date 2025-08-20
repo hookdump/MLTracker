@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title><%= title %> - MLTracker</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    
+    <!-- Meta Description -->
+    <meta name="description" content="Track your MercadoLibre orders easily with MLTracker">
+    
+    <!-- Theme Color for Mobile -->
+    <meta name="theme-color" content="#FFE600">
+    
+    <!-- Additional head content -->
+    <%- typeof head !== 'undefined' ? head : '' %>
+</head>
+<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+    <!-- Main Content -->
+    <main id="main-content">
+        <%- body %>
+    </main>
+    
+    <!-- JavaScript -->
+    <script src="/js/main.js"></script>
+    
+    <!-- Additional scripts -->
+    <%- typeof scripts !== 'undefined' ? scripts : '' %>
+</body>
+</html>

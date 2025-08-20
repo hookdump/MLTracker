@@ -1,0 +1,229 @@
+<%- include('../partials/header', { user: user }) %>
+
+<div class="order-detail-container">
+    <!-- Back Navigation -->
+    <div class="back-nav">
+        <a href="/dashboard" class="back-btn">
+            <span class="back-arrow">←</span>
+            Back to Dashboard
+        </a>
+    </div>
+    
+    <!-- Order Header -->
+    <div class="order-detail-header">
+        <div class="order-title">
+            <h1>Order #<%= order.id %></h1>
+            <div class="order-status-large status-<%= order.status.replace(/\s+/g, '-').toLowerCase() %>">
+                <%= order.status %>
+            </div>
+        </div>
+        
+        <div class="order-dates">
+            <div class="date-item">
+                <label>Order Date:</label>
+                <span><%= new Date(order.date_created).toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }) %></span>
+            </div>
+            <% if (order.estimated_delivery_time && order.estimated_delivery_time.date) { %>
+                <div class="date-item">
+                    <label>Estimated Delivery:</label>
+                    <span><%= new Date(order.estimated_delivery_time.date).toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric'
+                    }) %></span>
+                </div>
+            <% } %>
+        </div>
+    </div>
+    
+    <!-- Order Items -->
+    <div class="order-items-section">
+        <h2>Order Items</h2>
+        <div class="items-list">
+            <% if (order.items && order.items.length > 0) { %>
+                <% order.items.forEach(item => { %>
+                    <div class="item-card">
+                        <div class="item-image">
+                            <% if (item.picture_url) { %>
+                                <img src="<%= item.picture_url %>" alt="<%= item.title %>" loading="lazy">
+                            <% } else { %>
+                                <div class="image-placeholder">
+                                    <span>📦</span>
+                                </div>
+                            <% } %>
+                        </div>
+                        
+                        <div class="item-details">
+                            <h3><%= item.title %></h3>
+                            <div class="item-meta">
+                                <span class="quantity">Qty: <%= item.quantity %></span>
+                                <% if (item.unit_price) { %>
+                                    <span class="price">$<%= (item.unit_price).toLocaleString() %></span>
+                                <% } %>
+                            </div>
+                            <% if (item.variation_attributes && item.variation_attributes.length > 0) { %>
+                                <div class="variations">
+                                    <% item.variation_attributes.forEach(attr => { %>
+                                        <span class="variation-tag"><%= attr.name %>: <%= attr.value_name %></span>
+                                    <% }) %>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+    </div>
+    
+    <!-- Shipping Information -->
+    <% if (order.shipping) { %>
+        <div class="shipping-section">
+            <h2>Shipping Information</h2>
+            <div class="shipping-card">
+                <div class="shipping-header">
+                    <div class="shipping-method">
+                        <strong><%= order.shipping.mode || 'Standard Shipping' %></strong>
+                        <% if (order.shipping.id) { %>
+                            <span class="tracking-id">Tracking: <%= order.shipping.id %></span>
+                        <% } %>
+                    </div>
+                    <% if (order.shipping.status) { %>
+                        <div class="shipping-status status-<%= order.shipping.status.replace(/\s+/g, '-').toLowerCase() %>">
+                            <%= order.shipping.status %>
+                        </div>
+                    <% } %>
+                </div>
+                
+                <% if (order.shipping.receiver_address) { %>
+                    <div class="shipping-address">
+                        <h4>Delivery Address</h4>
+                        <div class="address">
+                            <%= order.shipping.receiver_address.street_name %> <%= order.shipping.receiver_address.street_number %><br>
+                            <% if (order.shipping.receiver_address.floor) { %>
+                                Floor <%= order.shipping.receiver_address.floor %><br>
+                            <% } %>
+                            <%= order.shipping.receiver_address.city.name %>, 
+                            <%= order.shipping.receiver_address.state.name %> 
+                            <%= order.shipping.receiver_address.zip_code %>
+                        </div>
+                    </div>
+                <% } %>
+                
+                <!-- Delivery Keyword -->
+                <% if (order.shipping.delivery_keyword) { %>
+                    <div class="delivery-keyword">
+                        <h4>Delivery Keyword</h4>
+                        <div class="keyword-display">
+                            <strong><%= order.shipping.delivery_keyword %></strong>
+                        </div>
+                        <p class="keyword-help">Show this keyword to the delivery person</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    <% } %>
+    
+    <!-- Order Timeline -->
+    <div class="timeline-section">
+        <h2>Order Timeline</h2>
+        <div class="timeline">
+            <div class="timeline-item completed">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <h4>Order Placed</h4>
+                    <p><%= new Date(order.date_created).toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    }) %></p>
+                </div>
+            </div>
+            
+            <% if (order.status === 'confirmed' || order.status === 'paid' || order.status === 'shipped' || order.status === 'delivered') { %>
+                <div class="timeline-item completed">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h4>Payment Confirmed</h4>
+                        <p>Your payment has been processed</p>
+                    </div>
+                </div>
+            <% } %>
+            
+            <% if (order.status === 'shipped' || order.status === 'delivered') { %>
+                <div class="timeline-item completed">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h4>Order Shipped</h4>
+                        <p>Your order is on its way</p>
+                        <% if (order.shipping && order.shipping.id) { %>
+                            <button class="btn btn-sm btn-secondary track-btn" data-shipping-id="<%= order.shipping.id %>">
+                                Track Package
+                            </button>
+                        <% } %>
+                    </div>
+                </div>
+            <% } %>
+            
+            <% if (order.status === 'delivered') { %>
+                <div class="timeline-item completed">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h4>Delivered</h4>
+                        <p>Your order has been delivered</p>
+                    </div>
+                </div>
+            <% } else if (order.estimated_delivery_time && order.estimated_delivery_time.date) { %>
+                <div class="timeline-item pending">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h4>Expected Delivery</h4>
+                        <p><%= new Date(order.estimated_delivery_time.date).toLocaleDateString('en-US', { 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric'
+                        }) %></p>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    </div>
+    
+    <!-- Actions -->
+    <div class="order-actions-section">
+        <div class="actions-grid">
+            <button id="refreshOrder" class="btn btn-primary">
+                <span class="btn-icon">🔄</span>
+                Refresh Status
+            </button>
+            
+            <% if (order.shipping && order.shipping.id) { %>
+                <button class="btn btn-secondary track-btn" data-shipping-id="<%= order.shipping.id %>">
+                    <span class="btn-icon">📍</span>
+                    Track Package
+                </button>
+            <% } %>
+            
+            <a href="https://myaccount.mercadolibre.com/purchases/list" target="_blank" class="btn btn-outline">
+                <span class="btn-icon">🔗</span>
+                View on MercadoLibre
+            </a>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
+
+<script>
+    // Initialize order detail functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        initOrderDetail('<%= order.id %>');
+    });
+</script>
